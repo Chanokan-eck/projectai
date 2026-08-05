@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yummy Home Kitchen - ครัวโฮมเมดแสนอบอุ่น</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           COLOR PALETTE & VARIABLES (Premium Homemade Tone)
+           ========================================== */
+        :root {
+            --primary-color: #8B2621;      /* สีแดงเบอร์กันดี/เทอราคอตตา หรูหรา อบอุ่น */
+            --primary-hover: #6E1C18;
+            --accent-gold: #D4AF37;        /* สีทองพรีเมียม */
+            --accent-gold-light: #F3E5AB;
+            --bg-cream: #FFFDF9;           /* สีครีมอุ่นๆ ไม่ปวดตา */
+            --bg-card: #FFFFFF;
+            --text-dark: #2C221E;          /* สีน้ำตาลเข้มเกือบดำ ดูซอฟต์กว่าสีดำบริสุทธิ์ */
+            --text-light: #665A55;
+            --shadow-sm: 0 4px 15px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.12);
+            --transition: all 0.3s ease;
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 600;
+        }
+
+        .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-gold);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            margin-top: 8px;
+            font-weight: 300;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(139, 38, 33, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--accent-gold);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--accent-gold);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================
+           HEADER & NAVIGATION
+           ========================================== */
+        header {
+            background-color: rgba(255, 253, 249, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent-gold);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-link {
+            font-weight: 400;
+            color: var(--text-dark);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* ==========================================
+           HERO SECTION (BANNER)
+           ========================================== */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #FFFDF9 0%, #FDF6EC 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .hero-text .slogan {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            font-style: italic;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero-text p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-image {
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            border: 5px solid #fff;
+            object-fit: cover;
+        }
+
+        /* ==========================================
+           ABOUT US
+           ========================================== */
+        .about {
+            padding: 90px 0;
+            background-color: var(--bg-card);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.15rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            background: var(--bg-cream);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .about-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        /* ==========================================
+           MENU SECTION
+           ========================================== */
+        .menu-section {
+            padding: 90px 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .menu-badge {
+            background-color: var(--accent-gold);
+            color: #fff;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            border-radius: 20px;
+            align-self: flex-start;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .menu-card-body {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card-title {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .menu-card-desc {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* ==========================================
+           RECIPES SECTION
+           ========================================== */
+        .recipes {
+            padding: 90px 0;
+            background-color: var(--bg-card);
+        }
+
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .recipe-item {
+            background: var(--bg-cream);
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px dashed var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .recipe-item:hover {
+            background: #FFF;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .recipe-item i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* ==========================================
+           REVIEWS SECTION
+           ========================================== */
+        .reviews {
+            padding: 90px 0;
+            background: linear-gradient(135deg, #8B2621 0%, #5C1916 100%);
+            color: #fff;
+        }
+
+        .reviews .section-title h2 {
+            color: #fff;
+        }
+
+        .reviews .section-title p {
+            color: var(--accent-gold-light);
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(5px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .stars {
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+        }
+
+        .review-text {
+            font-style: italic;
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        /* ==========================================
+           BLOG SECTION
+           ========================================== */
+        .blog {
+            padding: 90px 0;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .blog-card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            border-top: 4px solid var(--accent-gold);
+        }
+
+        .blog-card h3 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        /* ==========================================
+           CONTACT & MAP SECTION
+           ========================================== */
+        .contact {
+            padding: 90px 0;
+            background-color: var(--bg-card);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .social-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .btn-facebook {
+            background-color: #1877F2;
+            color: white;
+            text-align: center;
+        }
+
+        .btn-messenger {
+            background-color: #0084FF;
+            color: white;
+            text-align: center;
+        }
+
+        .contact-form input, 
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid #E0E0E0;
+            border-radius: 8px;
+            font-family: inherit;
+            background-color: var(--bg-cream);
+        }
+
+        .contact-form input:focus, 
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ==========================================
+           FOOTER
+           ========================================== */
+        footer {
+            background-color: #1F1815;
+            color: #A09590;
+            padding: 60px 0 20px;
+            border-top: 2px solid var(--accent-gold);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.85rem;
+        }
+
+        /* ==========================================
+           RESPONSIVE DESIGN
+           ========================================== */
+        @media (max-width: 768px) {
+            .hero-grid, .contact-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-menu {
+                display: none; /* ปรับการซ่อนเมนูในจอเล็ก */
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-utensils"></i> Yummy Home Kitchen
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">หน้าแรก</a></li>
+                    <li><a href="#about" class="nav-link">เกี่ยวกับเรา</a></li>
+                    <li><a href="#menu" class="nav-link">เมนู</a></li>
+                    <li><a href="#recipes" class="nav-link">สูตรอาหาร</a></li>
+                    <li><a href="#reviews" class="nav-link">รีวิว</a></li>
+                    <li><a href="#blog" class="nav-link">บทความ</a></li>
+                    <li><a href="#contact" class="nav-link">ติดต่อเรา</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="slogan serif-font">"Homemade with Love, Served with Happiness."</span>
+                <h1>รสชาติแห่งความอบอุ่น <br>เสิร์ฟตรงจากครัวบ้านเรา</h1>
+                <p>สัมผัสรสชาติอาหารไทยโฮมเมด คัดสรรวัตถุดิบอย่างพิถีพิถัน ใส่ใจในทุกขั้นตอน ให้ทุกมื้อของคุณมีความสุขเหมือนทานที่บ้าน</p>
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary">ดูเมนูอาหาร</a>
+                    <a href="#contact" class="btn btn-secondary">สั่งซื้อเลย</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Yummy Home Kitchen Dish">
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>เกี่ยวกับเรา</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <p>
+                    <strong>Yummy Home Kitchen</strong> คือครัวโฮมเมดที่พร้อมเสิร์ฟอาหารไทยรสชาติคุ้นเคย เหมือนมื้อที่ทำให้คนในครอบครัว เราใส่ใจตั้งแต่การเลือกวัตถุดิบ ความสะอาด และการปรุงอาหารทุกจาน เพื่อให้ลูกค้าได้รับทั้งความอร่อย ความอบอุ่น และความสุขในทุกมื้อ
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>เมนูของเรา</h2>
+                <p>เมนูโฮมเมดพิถีพิถัน อร่อยง่ายๆ ได้คุณภาพ</p>
+            </div>
+            <div class="menu-grid">
+                
+                <!-- หมวดหมู่: อาหารจานหลัก -->
+                <div class="menu-card">
+                    <div class="menu-card-body">
+                        <span class="menu-badge">🍛 อาหารจานหลัก</span>
+                        <h3 class="menu-card-title">ข้าวหน้าเนื้อย่างซอสเทริยากิ</h3>
+                        <p class="menu-card-desc">เนื้อย่างนุ่มลิ้น หมักด้วยสูตรเฉพาะ นำมาย่างหอมๆ ราดด้วยซอสเทริยากิรสเข้มข้นกลมกล่อม</p>
+                    </div>
+                </div>
+
+                <!-- หมวดหมู่: อาหารจานเดียว -->
+                <div class="menu-card">
+                    <div class="menu-card-body">
+                        <span class="menu-badge">🍜 อาหารจานเดียว</span>
+                        <h3 class="menu-card-title">สปาเกตตีเบคอนพริกแห้ง</h3>
+                        <p class="menu-card-desc">ผัดแห้งหอมกลิ่นกระทะและพริกไทยดำ เผ็ดร้อนกำลังดี เบคอนกรอบอร่อยลงตัว</p>
+                    </div>
+                </div>
+
+                <!-- หมวดหมู่: เมนูต้มและแกง -->
+                <div class="menu-card">
+                    <div class="menu-card-body">
+                        <span class="menu-badge">🍲 เมนูต้มและแกง</span>
+                        <h3 class="menu-card-title">เกี๊ยวซ่าโฮมเมด</h3>
+                        <p class="menu-card-desc">เกี๊ยวซ่าโฮมเมดแป้งบางกรอบ ไส้แน่นเต็มคำ พร้อมน้ำซุปและน้ำจิ้มรสเด็ดประจำร้าน</p>
+                    </div>
+                </div>
+
+                <!-- หมวดหมู่: อาหารทานเล่น / ย่อยง่าย -->
+                <div class="menu-card">
+                    <div class="menu-card-body">
+                        <span class="menu-badge">🍕 ทานเล่น & พิซซ่า</span>
+                        <h3 class="menu-card-title">พิซซ่าแป้งสดหน้าชีสยืด</h3>
+                        <p class="menu-card-desc">นวดแป้งเอง อบร้อนๆ นุ่มนอกกรอบใน อัดแน่นด้วยชีสยืดหอมนุ่มละมุน</p>
+                    </div>
+                </div>
+
+                <!-- หมวดหมู่: สลัดสุขภาพ -->
+                <div class="menu-card">
+                    <div class="menu-card-body">
+                        <span class="menu-badge">🥗 สลัดโฮมเมด</span>
+                        <h3 class="menu-card-title">สลัดโรลปูอัด</h3>
+                        <p class="menu-card-desc">ผักสดกรอบห่อปูอัดเกรดพรีเมียม เสิร์ฟคู่กับน้ำสลัดครีมซีฟู้ดรสแซ่บจัดจ้าน</p>
+                    </div>
+                </div>
+
+                <!-- หมวดหมู่: เครื่องดื่ม (แยกเมนูชัดเจน) -->
+                <div class="menu-card">
+                    <div class="menu-card-body">
+                        <span class="menu-badge">🥤 เครื่องดื่ม</span>
+                        <h3 class="menu-card-title">มัทชาฮันนี่เลมอน</h3>
+                        <p class="menu-card-desc">ชาเขียวมัทฉะเข้มข้น ตัดด้วยน้ำผึ้งแท้และมะนาวเปรี้ยวหวานสดชื่น ชื่นใจสุดๆ</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-body">
+                        <span class="menu-badge">🥤 เครื่องดื่ม</span>
+                        <h3 class="menu-card-title">ชากุหลาบลิ้นจี่</h3>
+                        <p class="menu-card-desc">ชากุหลาบหอมละมุน ผสมไซรัปลิ้นจี่หวานฉ่ำ ให้ความรู้สึกผ่อนคลายทุกคำที่ดื่ม</p>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-body">
+                        <span class="menu-badge">🥤 เครื่องดื่ม</span>
+                        <h3 class="menu-card-title">ชาไทยละมุนลิ้น</h3>
+                        <p class="menu-card-desc">ชาไทยสูตรเข้มข้นพิเศษ ผสมนมข้นหวานกลมกล่อม หอมชาแท้สไตล์ไทยโบราณ</p>
+                    </div>
+                </div>
+
+                <!-- หมวดหมู่: ของหวาน -->
+                <div class="menu-card">
+                    <div class="menu-card-body">
+                        <span class="menu-badge">🍮 ของหวาน</span>
+                        <h3 class="menu-card-title">พุดดิ้งมะพร้าวน้ำหอม</h3>
+                        <p class="menu-card-desc">พุดดิ้งเนื้อนุ่มละมุนลิ้น ทำจากน้ำมะพร้าวน้ำหอมแท้ 100% หวานน้อยอร่อยเพลิน</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- RECIPES SECTION -->
+    <section id="recipes" class="recipes">
+        <div class="container">
+            <div class="section-title">
+                <h2>สูตรอาหารแบ่งปัน</h2>
+                <p>แจกสูตรลับความอร่อยจากครัวของเราส่งตรงถึงบ้านคุณ</p>
+            </div>
+            <div class="recipe-grid">
+                <div class="recipe-item">
+                    <i class="fa-solid fa-bowl-rice"></i>
+                    <h3>เมนูอาหารไทยทำง่าย</h3>
+                </div>
+                <div class="recipe-item">
+                    <i class="fa-solid fa-house-chimney"></i>
+                    <h3>เมนูประจำบ้าน</h3>
+                </div>
+                <div class="recipe-item">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <h3>เคล็ดลับการทำอาหาร</h3>
+                </div>
+                <div class="recipe-item">
+                    <i class="fa-solid fa-glass-water"></i>
+                    <h3>เครื่องดื่มโฮมเมด</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <div class="section-title">
+                <h2>รีวิวจากลูกค้า</h2>
+                <p>ความประทับใจส่วนหนึ่งจากผู้ทาน Yummy Home Kitchen</p>
+            </div>
+            <div class="review-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"รสชาติอร่อยเหมือนอาหารฝีมือคุณแม่"</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"วัตถุดิบสดใหม่ อาหารสะอาด และให้เยอะ"</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"เหมาะสำหรับคนที่คิดถึงอาหารบ้าน ๆ"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG SECTION -->
+    <section id="blog" class="blog">
+        <div class="container">
+            <div class="section-title">
+                <h2>บทความและเรื่องราว</h2>
+            </div>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <h3>📖 สูตรอาหารประจำสัปดาห์</h3>
+                    <p style="font-size:0.9rem; color:#666; margin-top:5px;">อัปเดตไอเดียเมนูอร่อยทำเองได้ที่บ้านทุกสัปดาห์</p>
+                </div>
+                <div class="blog-card">
+                    <h3>🥦 เคล็ดลับการเลือกวัตถุดิบ</h3>
+                    <p style="font-size:0.9rem; color:#666; margin-top:5px;">วิธีเลือกผักและเนื้อสัตว์ให้สด สะอาด ปลอดภัย</p>
+                </div>
+                <div class="blog-card">
+                    <h3>🍳 เทคนิคการทำอาหารให้อร่อย</h3>
+                    <p style="font-size:0.9rem; color:#666; margin-top:5px;">เทคนิคการคุมไฟและการปรุงรสแบบเชฟมืออาชีพ</p>
+                </div>
+                <div class="blog-card">
+                    <h3>❤️ เรื่องราวและความแรงบันดาลใจ</h3>
+                    <p style="font-size:0.9rem; color:#666; margin-top:5px;">จุดเริ่มต้นจุดเล็กๆ ของ Yummy Home Kitchen</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & MAP SECTION -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>ติดต่อเรา</h2>
+                <p>สอบถามรายละเอียด สั่งซื้อ หรือแวะมาหาเราได้เลย</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="social-buttons">
+                        <a href="https://www.facebook.com/share/17sWnCKMkc/" target="_blank" class="btn btn-facebook">
+                            <i class="fa-brands fa-facebook"></i> Facebook Page: Yummy Home Kitchen
+                        </a>
+                        <a href="https://m.me/" target="_blank" class="btn btn-messenger">
+                            <i class="fa-brands fa-facebook-messenger"></i> ส่งข้อความผ่าน Messenger
+                        </a>
+                    </div>
+                    
+                    <form class="contact-form" onsubmit="event.preventDefault(); alert('ขอบคุณสำหรับข้อความ! เราจะติดต่อกลับโดยเร็วที่สุด');">
+                        <h3>ส่งข้อความหาเรา</h3>
+                        <br>
+                        <input type="text" placeholder="ชื่อของคุณ" required>
+                        <input type="email" placeholder="อีเมล หรือ เบอร์โทรศัพท์" required>
+                        <textarea rows="4" placeholder="ข้อความของคุณ..." required></textarea>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">ส่งข้อความ</button>
+                    </form>
+                </div>
+
+                <!-- Google Map Embed -->
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.6425712345!2d100.50144000000001!3d13.756330999999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDQ1JzIyLjgiTiAxMDDCsDMwJzA1LjIiRQ!5e0!3m2!1sth!2sth!4v1620000000000!5m2!1sth!2sth" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 style="color: var(--accent-gold); margin-bottom: 15px;">Yummy Home Kitchen</h3>
+                    <p style="font-size: 0.95rem; font-weight: 300; max-width: 400px;">
+                        ครัวโฮมเมดที่เสิร์ฟความอบอุ่นและความอร่อยในทุกๆ มื้ออาหาร ด้วยความรักและการคัดสรรวัตถุดิบอย่างดีเยี่ยม
+                    </p>
+                </div>
+                <div>
+                    <h4 style="color: #fff; margin-bottom: 15px;">เมนูลัด</h4>
+                    <div class="footer-links">
+                        <a href="#home">หน้าแรก</a>
+                        <a href="#about">เกี่ยวกับเรา</a>
+                        <a href="#menu">เมนู</a>
+                        <a href="#recipes">สูตรอาหาร</a>
+                        <a href="#reviews">รีวิว</a>
+                        <a href="#blog">บทความ</a>
+                        <a href="#contact">ติดต่อเรา</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Yummy Home Kitchen. All Rights Reserved. | <a href="#" style="color: #666;">นโยบายความเป็นส่วนตัว (Privacy Policy)</a></p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
